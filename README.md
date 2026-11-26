@@ -1,6 +1,10 @@
 # Mark
 
+[![validate](https://github.com/YallonGao/Mark/actions/workflows/validate.yml/badge.svg)](https://github.com/YallonGao/Mark/actions/workflows/validate.yml)
+
 > 把值得记住的数字、年份与日期，连成一张有出处的知识地图。
+
+**仓库**：<https://github.com/YallonGao/Mark>
 
 **Mark** 是一个引用优先（citation-first）、中英双语的数字与时间知识库。它不追求穷举所有数字或历史事件，而是回答三个问题：
 
