@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / static site
+node_modules/
+dist/
+.astro/
+.next/
+
+# Environment and local state
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

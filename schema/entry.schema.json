@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mark entry",
+  "description": "A curated, citation-first entry for a notable number, year, date, event, period, or observance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "canonical",
+    "title",
+    "summary",
+    "facets",
+    "claims",
+    "tags",
+    "status",
+    "updated"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(num|year|date|event|period|observance):[a-z0-9][a-z0-9._-]*$"
+    },
+    "kind": {
+      "enum": [
+        "number",
+        "year",
+        "date",
+        "event",
+        "period",
+        "observance"
+      ]
+    },
+    "canonical": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "summary": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "temporal": {
+      "$ref": "#/$defs/temporal"
+    },
+    "facets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mathematics",
+          "history",
+          "culture",
+          "science",
+          "calendar",
+          "technology",
+          "arts",
+          "language",
+          "religion",
+          "sport",
+          "geography"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "related": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(num|year|date|event|period|observance):[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "verified"
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "year",
+              "date",
+              "event",
+              "period",
+              "observance"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "temporal"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zh"
+      ],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "publisher",
+        "license",
+        "accessed"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "sources",
+        "confidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(num|year|date|event|period|observance):[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$"
+        },
+        "statement": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "notes": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "verified",
+            "consensus",
+            "disputed"
+          ]
+        }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calendar",
+        "start",
+        "precision"
+      ],
+      "properties": {
+        "calendar": {
+          "enum": [
+            "gregorian",
+            "julian",
+            "chinese-lunisolar",
+            "hijri",
+            "mixed",
+            "other"
+          ]
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^-?(?:[0-9]{4}|[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^-?(?:[0-9]{4}|[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        },
+        "precision": {
+          "enum": [
+            "year",
+            "month-day",
+            "day",
+            "interval",
+            "unknown"
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "year"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "start": {
+                "pattern": "^-?[0-9]{4}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "month-day"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "start": {
+                "pattern": "^[0-9]{2}-[0-9]{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "day"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "start": {
+                "pattern": "^-?[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "interval"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "end"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
